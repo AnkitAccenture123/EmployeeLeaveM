@@ -1,0 +1,110 @@
+@EmployeeLeaveM_HostAddress = http://localhost:5198
+
+###
+### AUTH ENDPOINTS
+###
+
+### Login - Employee
+POST {{EmployeeLeaveM_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "employee1",
+  "password": "password"
+}
+
+###
+
+### Login - Manager
+POST {{EmployeeLeaveM_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "manager1",
+  "password": "password"
+}
+
+###
+### LEAVE ENDPOINTS
+###
+
+### Apply for Leave
+POST {{EmployeeLeaveM_HostAddress}}/api/leaves/apply
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "startDate": "2026-06-01",
+  "endDate": "2026-06-05",
+  "reason": "Vacation"
+}
+
+###
+
+### Apply for Overlapping Leave (Should fail)
+POST {{EmployeeLeaveM_HostAddress}}/api/leaves/apply
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "startDate": "2026-06-03",
+  "endDate": "2026-06-07",
+  "reason": "Medical"
+}
+
+###
+
+### Get Pending Leaves (Manager Dashboard)
+GET {{EmployeeLeaveM_HostAddress}}/api/leaves/pending
+Accept: application/json
+
+###
+
+### Get Employee Leave History
+GET {{EmployeeLeaveM_HostAddress}}/api/leaves/user/1
+Accept: application/json
+
+###
+
+### Approve Leave
+POST {{EmployeeLeaveM_HostAddress}}/api/leaves/1/approve
+Content-Type: application/json
+
+{
+  "approverId": 2
+}
+
+###
+
+### Reject Leave with Reason
+POST {{EmployeeLeaveM_HostAddress}}/api/leaves/2/reject
+Content-Type: application/json
+
+{
+  "approverId": 2,
+  "rejectionReason": "Budget constraints for this period"
+}
+
+###
+
+### Try to Approve Already Approved Leave (Should fail)
+POST {{EmployeeLeaveM_HostAddress}}/api/leaves/1/approve
+Content-Type: application/json
+
+{
+  "approverId": 2
+}
+
+###
+
+### Try to Reject Already Approved Leave (Should fail)
+POST {{EmployeeLeaveM_HostAddress}}/api/leaves/1/reject
+Content-Type: application/json
+
+{
+  "approverId": 2,
+  "rejectionReason": "Too late to reject"
+}
+
+###
+
